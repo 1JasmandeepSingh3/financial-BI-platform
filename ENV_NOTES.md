@@ -158,4 +158,4 @@ Each returns severity (`good`, `warning`, `critical`), a title and a one sentenc
 
 ## Current status
 
-Phase: not started
+Phase: 1 (Setup) in progress
