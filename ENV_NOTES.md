@@ -23,7 +23,7 @@ A web app where a small business owner signs in, uploads their transactions as a
 | Icons | lucide-react | Sidebar and button icons |
 | Backend | Python 3.12+, FastAPI, Uvicorn | API endpoints and business logic |
 | Validation | Pydantic | Checks request and response shapes |
-| Database | MySQL 8.4 or newer | Stores users, sessions, transactions |
+| Database | MySQL 8.0 (staying on this version for the whole project) | Stores users, sessions, transactions |
 | DB access | SQLAlchemy 2.x + PyMySQL (+ cryptography) | Python models for tables; PyMySQL is the MySQL driver |
 | Migrations | Alembic | Versioned changes to the database schema |
 | Data work | Pandas, NumPy, openpyxl | Parse uploads, compute metrics; openpyxl reads .xlsx |
@@ -81,6 +81,7 @@ Indexes: (user_id, txn_date), (user_id, type, txn_date).
 Rules:
 - Every query that touches financial data filters by the current user's id. A user must never see another user's data. Add a test for this.
 - Category `COGS` (cost of goods sold) is reserved: it is the direct cost of what was sold, used for gross profit.
+- Capacity: must handle at least 20,000 transactions per year for a single business, including uploading a full year in one file.
 
 ## CSV / Excel upload
 
@@ -158,4 +159,4 @@ Each returns severity (`good`, `warning`, `critical`), a title and a one sentenc
 
 ## Current status
 
-Phase: 1 (Setup) in progress
+Phase: 2 (Database) built and tested. Next: 3 (Auth backend)
