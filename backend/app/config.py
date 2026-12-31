@@ -16,3 +16,6 @@ if not DATABASE_URL:
         "DATABASE_URL is missing. Copy backend/.env.example to backend/.env "
         "and fill in your MySQL password."
     )
+
+# True means the browser only sends the login cookie over https. Set it on the live site.
+COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").lower() == "true"

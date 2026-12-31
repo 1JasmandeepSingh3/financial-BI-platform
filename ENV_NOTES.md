@@ -29,7 +29,8 @@ A web app where a small business owner signs in, uploads their transactions as a
 | Data work | Pandas, NumPy, openpyxl | Parse uploads, compute metrics; openpyxl reads .xlsx |
 | Forecasting | statsmodels | Time series forecast (later phase) |
 | Passwords | argon2-cffi | One way password hashing |
-| Tests | pytest | Backend tests, especially metric math |
+| Email check | email-validator | Rejects badly formed email addresses |
+| Tests | pytest, httpx2 | Backend tests, especially metric math. They run on a separate `finance_test_db` |
 
 Connection string format: `mysql+pymysql://USER:PASSWORD@localhost:3306/finance_db?charset=utf8mb4`
 Secrets live in `backend/.env` (never committed). Provide `backend/.env.example`.
@@ -159,4 +160,4 @@ Each returns severity (`good`, `warning`, `critical`), a title and a one sentenc
 
 ## Current status
 
-Phase: 2 (Database) built and tested. Next: 3 (Auth backend)
+Phase: 3 (Auth backend) built and tested. Next: 4 (Import)
